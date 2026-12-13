@@ -1,0 +1,1058 @@
+{
+	"info": {
+		"_postman_id": "63f35bdd-0180-40e1-a245-cedf0e3ee708",
+		"name": "Student API Tests",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "32597471"
+	},
+	"item": [
+		{
+			"name": "get all",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Get all test\" , function(){\r",
+							"    pm.response.to.have.status(200);\r",
+							"    const responseJson = pm.response.json();\r",
+							"    pm.expect(responseJson.length).to.equal(0);\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/student",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"student"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "add 1",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Add test 1\", function(){\r",
+							"    pm.response.to.have.status(200);\r",
+							"\r",
+							"    const responseJson = pm.response.json();\r",
+							"    pm.expect(responseJson.studentId).to.eql(1);\r",
+							"    pm.expect(responseJson.studentId).to.be.a('number');\r",
+							"\r",
+							"    pm.expect(responseJson.studentName).to.eql('Ana');\r",
+							"    pm.expect(responseJson.studentName).to.be.a('string');\r",
+							"\r",
+							"    pm.expect(responseJson.studentEmail).to.eql('ana@example.com');\r",
+							"    pm.expect(responseJson.studentEmail).to.be.a('string');\r",
+							"\r",
+							"    pm.expect(responseJson.studentBranch).to.eql('BCA');\r",
+							"    pm.expect(responseJson.studentBranch).to.be.a('string');\r",
+							"    \r",
+							"    \r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"studentId\":1,\r\n    \"studentName\": \"Ana\",\r\n    \"studentEmail\": \"ana@example.com\",\r\n    \"studentBranch\": \"BCA\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/student",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"student"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get by id 1",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Get by id 1 test\" , function(){\r",
+							"    pm.response.to.have.status(200);\r",
+							"     const responseJson = pm.response.json();\r",
+							"    pm.expect(responseJson.studentId).to.eql(1);\r",
+							"    pm.expect(responseJson.studentId).to.be.a('number');\r",
+							"\r",
+							"    pm.expect(responseJson.studentName).to.eql('Ana');\r",
+							"    pm.expect(responseJson.studentName).to.be.a('string');\r",
+							"\r",
+							"    pm.expect(responseJson.studentEmail).to.eql('ana@example.com');\r",
+							"    pm.expect(responseJson.studentEmail).to.be.a('string');\r",
+							"\r",
+							"    pm.expect(responseJson.studentBranch).to.eql('BCA');\r",
+							"    pm.expect(responseJson.studentBranch).to.be.a('string');\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/student/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"student",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "add 2",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Add test 2\", function(){\r",
+							"    pm.response.to.have.status(200);\r",
+							"\r",
+							"    const responseJson = pm.response.json();\r",
+							"    pm.expect(responseJson.studentId).to.eql(2);\r",
+							"    pm.expect(responseJson.studentId).to.be.a('number');\r",
+							"\r",
+							"    pm.expect(responseJson.studentName).to.eql('Mila Jovic');\r",
+							"    pm.expect(responseJson.studentName).to.be.a('string');\r",
+							"\r",
+							"    pm.expect(responseJson.studentEmail).to.eql('mila.jovic@example.com');\r",
+							"    pm.expect(responseJson.studentEmail).to.be.a('string');\r",
+							"\r",
+							"    pm.expect(responseJson.studentBranch).to.eql('MCA');\r",
+							"    pm.expect(responseJson.studentBranch).to.be.a('string');\r",
+							"    \r",
+							"    \r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"studentId\":2,\r\n    \"studentName\": \"Mila Jovic\",\r\n    \"studentEmail\": \"mila.jovic@example.com\",\r\n    \"studentBranch\": \"MCA\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/student",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"student"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get by id 2",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Get by id 2 test\" , function(){\r",
+							"    pm.response.to.have.status(200);\r",
+							"     const responseJson = pm.response.json();\r",
+							"    pm.expect(responseJson.studentId).to.eql(2);\r",
+							"    pm.expect(responseJson.studentId).to.be.a('number');\r",
+							"\r",
+							"    pm.expect(responseJson.studentName).to.eql('Mila Jovic');\r",
+							"    pm.expect(responseJson.studentName).to.be.a('string');\r",
+							"\r",
+							"    pm.expect(responseJson.studentEmail).to.eql('mila.jovic@example.com');\r",
+							"    pm.expect(responseJson.studentEmail).to.be.a('string');\r",
+							"\r",
+							"    pm.expect(responseJson.studentBranch).to.eql('MCA');\r",
+							"    pm.expect(responseJson.studentBranch).to.be.a('string');\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/student/2",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"student",
+						"2"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "update 1",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"put new test\", function(){\r",
+							"    pm.response.to.have.status(200);\r",
+							"\r",
+							"    const responseJson = pm.response.json();\r",
+							"    pm.expect(responseJson.studentId).to.eql(1);\r",
+							"    pm.expect(responseJson.studentId).to.be.a('number');\r",
+							"\r",
+							"    pm.expect(responseJson.studentName).to.eql('Ana K');\r",
+							"    pm.expect(responseJson.studentName).to.be.a('string');\r",
+							"\r",
+							"    pm.expect(responseJson.studentEmail).to.eql('ana@example.com');\r",
+							"    pm.expect(responseJson.studentEmail).to.be.a('string');\r",
+							"\r",
+							"    pm.expect(responseJson.studentBranch).to.eql('BCA');\r",
+							"    pm.expect(responseJson.studentBranch).to.be.a('string');\r",
+							"    \r",
+							"    \r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"studentId\":1,\r\n    \"studentName\": \"Ana K\",\r\n    \"studentEmail\": \"ana@example.com\",\r\n    \"studentBranch\": \"BCA\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/student/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"student",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get new 1",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"get new 1 test\", function(){\r",
+							"    pm.response.to.have.status(200);\r",
+							"\r",
+							"    const responseJson = pm.response.json();\r",
+							"    pm.expect(responseJson.studentId).to.eql(1);\r",
+							"    pm.expect(responseJson.studentId).to.be.a('number');\r",
+							"\r",
+							"    pm.expect(responseJson.studentName).to.eql('Ana K');\r",
+							"    pm.expect(responseJson.studentName).to.be.a('string');\r",
+							"\r",
+							"    pm.expect(responseJson.studentEmail).to.eql('ana@example.com');\r",
+							"    pm.expect(responseJson.studentEmail).to.be.a('string');\r",
+							"\r",
+							"    pm.expect(responseJson.studentBranch).to.eql('BCA');\r",
+							"    pm.expect(responseJson.studentBranch).to.be.a('string');\r",
+							"    \r",
+							"    \r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/student/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"student",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "add 3",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Add test 3\", function(){\r",
+							"    pm.response.to.have.status(200);\r",
+							"\r",
+							"    const responseJson = pm.response.json();\r",
+							"    pm.expect(responseJson.studentId).to.eql(3);\r",
+							"    pm.expect(responseJson.studentId).to.be.a('number');\r",
+							"\r",
+							"    pm.expect(responseJson.studentName).to.eql('Jovana crnovcic');\r",
+							"    pm.expect(responseJson.studentName).to.be.a('string');\r",
+							"\r",
+							"    pm.expect(responseJson.studentEmail).to.eql('jovana123@example.com');\r",
+							"    pm.expect(responseJson.studentEmail).to.be.a('string');\r",
+							"\r",
+							"    pm.expect(responseJson.studentBranch).to.eql('MCA');\r",
+							"    pm.expect(responseJson.studentBranch).to.be.a('string');\r",
+							"    \r",
+							"    \r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"studentId\":3,\r\n    \"studentName\": \"Jovana crnovcic\",\r\n    \"studentEmail\": \"jovana123@example.com\",\r\n    \"studentBranch\": \"MCA\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/student",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"student"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "update 3",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"put new test 3\", function(){\r",
+							"    pm.response.to.have.status(200);\r",
+							"\r",
+							"    const responseJson = pm.response.json();\r",
+							"    pm.expect(responseJson.studentId).to.eql(3);\r",
+							"    pm.expect(responseJson.studentId).to.be.a('number');\r",
+							"\r",
+							"    pm.expect(responseJson.studentName).to.eql('Jovanaa crnovic');\r",
+							"    pm.expect(responseJson.studentName).to.be.a('string');\r",
+							"\r",
+							"    pm.expect(responseJson.studentEmail).to.eql('jovana@example.com');\r",
+							"    pm.expect(responseJson.studentEmail).to.be.a('string');\r",
+							"\r",
+							"    pm.expect(responseJson.studentBranch).to.eql('MCA');\r",
+							"    pm.expect(responseJson.studentBranch).to.be.a('string');\r",
+							"    \r",
+							"    \r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"studentId\":3,\r\n    \"studentName\": \"Jovanaa crnovic\",\r\n    \"studentEmail\": \"jovana@example.com\",\r\n    \"studentBranch\": \"MCA\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/student/3",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"student",
+						"3"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "add 4",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Add test 4\", function(){\r",
+							"    pm.response.to.have.status(200);\r",
+							"\r",
+							"    const responseJson = pm.response.json();\r",
+							"    pm.expect(responseJson.studentId).to.eql(4);\r",
+							"    pm.expect(responseJson.studentId).to.be.a('number');\r",
+							"\r",
+							"    pm.expect(responseJson.studentName).to.eql('MILAN');\r",
+							"    pm.expect(responseJson.studentName).to.be.a('string');\r",
+							"\r",
+							"    pm.expect(responseJson.studentEmail).to.eql('');\r",
+							"    pm.expect(responseJson.studentEmail).to.be.a('string');\r",
+							"\r",
+							"    pm.expect(responseJson.studentBranch).to.eql('');\r",
+							"    pm.expect(responseJson.studentBranch).to.be.a('string');\r",
+							"    \r",
+							"    \r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"studentId\":4,\r\n    \"studentName\": \"MILAN\",\r\n    \"studentEmail\": \"\",\r\n    \"studentBranch\": \"\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/student",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"student"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete by id 1",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Delete test 1\", function(){\r",
+							"    pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"studentId\":1,\r\n    \"studentName\": \"Marko I\",\r\n    \"studentEmail\": \"ana@example.com\",\r\n    \"studentBranch\": \"BCA\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/student/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"student",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get after delete",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Get after delete\", function(){\r",
+							"    pm.response.to.have.status(404);\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/student/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"student",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete by id 4",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Delete test 4\", function(){\r",
+							"    pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/student/4",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"student",
+						"4"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete again by id 1",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Delete test 1 again\", function(){\r",
+							"    pm.response.to.have.status(404);\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/student/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"student",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get all after delete",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Get all after delete test\" , function(){\r",
+							"    pm.response.to.have.status(200);\r",
+							"    const responseJson = pm.response.json();\r",
+							"    pm.expect(responseJson.length).to.equal(2);\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/student",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"student"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "add 5",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Add test same 4\", function(){\r",
+							"    pm.response.to.have.status(200);\r",
+							"\r",
+							"    const responseJson = pm.response.json();\r",
+							"    pm.expect(responseJson.studentId).to.eql(5);\r",
+							"    pm.expect(responseJson.studentId).to.be.a('number');\r",
+							"\r",
+							"    pm.expect(responseJson.studentName).to.eql('Marko Ilic');\r",
+							"    pm.expect(responseJson.studentName).to.be.a('string');\r",
+							"\r",
+							"    pm.expect(responseJson.studentEmail).to.eql('marko.ilic@example.com');\r",
+							"    pm.expect(responseJson.studentEmail).to.be.a('string');\r",
+							"\r",
+							"    pm.expect(responseJson.studentBranch).to.eql('bca');\r",
+							"    pm.expect(responseJson.studentBranch).to.be.a('string');\r",
+							"    \r",
+							"    \r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"studentId\": 5,\r\n    \"studentName\": \"Marko Ilic\",\r\n    \"studentEmail\": \"marko.ilic@example.com\",\r\n    \"studentBranch\": \"bca\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/student",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"student"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "update name 5",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"put name 5\", function(){\r",
+							"    pm.response.to.have.status(200);\r",
+							"\r",
+							"    const responseJson = pm.response.json();\r",
+							"    pm.expect(responseJson.studentId).to.eql(5);\r",
+							"    pm.expect(responseJson.studentId).to.be.a('number');\r",
+							"\r",
+							"    pm.expect(responseJson.studentName).to.eql('Marko I');\r",
+							"    pm.expect(responseJson.studentName).to.be.a('string');\r",
+							"\r",
+							"    pm.expect(responseJson.studentEmail).to.eql('marko.ilic@example.com');\r",
+							"    pm.expect(responseJson.studentEmail).to.be.a('string');\r",
+							"\r",
+							"    pm.expect(responseJson.studentBranch).to.eql('bca');\r",
+							"    pm.expect(responseJson.studentBranch).to.be.a('string');\r",
+							"    \r",
+							"    \r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"studentId\":5,\r\n    \"studentName\": \"Marko I\",\r\n    \"studentEmail\": \"marko.ilic@example.com\",\r\n    \"studentBranch\": \"bca\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/student/5",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"student",
+						"5"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "update email 5",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"put name 5\", function(){\r",
+							"    pm.response.to.have.status(200);\r",
+							"\r",
+							"    const responseJson = pm.response.json();\r",
+							"    pm.expect(responseJson.studentId).to.eql(5);\r",
+							"    pm.expect(responseJson.studentId).to.be.a('number');\r",
+							"\r",
+							"    pm.expect(responseJson.studentName).to.eql('Marko I');\r",
+							"    pm.expect(responseJson.studentName).to.be.a('string');\r",
+							"\r",
+							"    pm.expect(responseJson.studentEmail).to.eql('MARKO.ILIC@example.com');\r",
+							"    pm.expect(responseJson.studentEmail).to.be.a('string');\r",
+							"\r",
+							"    pm.expect(responseJson.studentBranch).to.eql('bca');\r",
+							"    pm.expect(responseJson.studentBranch).to.be.a('string');\r",
+							"    \r",
+							"    \r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"studentId\":5,\r\n    \"studentName\": \"Marko I\",\r\n    \"studentEmail\": \"MARKO.ILIC@example.com\",\r\n    \"studentBranch\": \"bca\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/student/5",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"student",
+						"5"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "update branch 5",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"put name 5\", function(){\r",
+							"    pm.response.to.have.status(200);\r",
+							"\r",
+							"    const responseJson = pm.response.json();\r",
+							"    pm.expect(responseJson.studentId).to.eql(5);\r",
+							"    pm.expect(responseJson.studentId).to.be.a('number');\r",
+							"\r",
+							"    pm.expect(responseJson.studentName).to.eql('Marko I');\r",
+							"    pm.expect(responseJson.studentName).to.be.a('string');\r",
+							"\r",
+							"    pm.expect(responseJson.studentEmail).to.eql('MARKO.ILIC@example.com');\r",
+							"    pm.expect(responseJson.studentEmail).to.be.a('string');\r",
+							"\r",
+							"    pm.expect(responseJson.studentBranch).to.eql('mca');\r",
+							"    pm.expect(responseJson.studentBranch).to.be.a('string');\r",
+							"    \r",
+							"    \r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"studentId\":5,\r\n    \"studentName\": \"Marko I\",\r\n    \"studentEmail\": \"MARKO.ILIC@example.com\",\r\n    \"studentBranch\": \"mca\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/student/5",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"student",
+						"5"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "update name 4",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"put name 4\", function(){\r",
+							"    pm.response.to.have.status(200);\r",
+							"\r",
+							"    const responseJson = pm.response.json();\r",
+							"    pm.expect(responseJson.studentId).to.eql(4);\r",
+							"    pm.expect(responseJson.studentId).to.be.a('number');\r",
+							"\r",
+							"    pm.expect(responseJson.studentName).to.eql('MILANCE');\r",
+							"    pm.expect(responseJson.studentName).to.be.a('string');\r",
+							"\r",
+							"    pm.expect(responseJson.studentEmail).to.eql('');\r",
+							"    pm.expect(responseJson.studentEmail).to.be.a('string');\r",
+							"\r",
+							"    pm.expect(responseJson.studentBranch).to.eql('');\r",
+							"    pm.expect(responseJson.studentBranch).to.be.a('string');\r",
+							"    \r",
+							"    \r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"studentId\": 4,\r\n    \"studentName\": \"MILANCE\",\r\n    \"studentEmail\": \"\",\r\n    \"studentBranch\": \"\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/student/4",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"student",
+						"4"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get all end",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Get all end test\" , function(){\r",
+							"    pm.response.to.have.status(200);\r",
+							"    const responseJson = pm.response.json();\r",
+							"    pm.expect(responseJson.length).to.equal(3);\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/student",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"student"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get without id",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Get test 15\" , function(){\r",
+							"    pm.response.to.have.status(404);\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/student/15",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"student",
+						"15"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
